@@ -46,8 +46,9 @@ $ sudo patch reality
 ---
 <details>
 ![Design Philosophy](./Design_Philosophy.svg)
+(so is this)
 </details>
-
+![Design Philosophy](./Design_Philosophy.svg)
 ---
 
 ### 📡 Connect
