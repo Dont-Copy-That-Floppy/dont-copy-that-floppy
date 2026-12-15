@@ -15,6 +15,7 @@
 
 ---
 ![System Core](./system_core.svg)
+(this is a svg btw)
 ---
 ### 🧠 Profile Snapshot
 
@@ -44,12 +45,7 @@ $ sudo patch reality
 
 ---
 <details>
-<summary><strong>👤 Memory Map</strong></summary>
-
-▶️ View interactive Memory map:  
-[![Click to view](./docs/assets/memory_map_preview.png)](https://dont-copy-that-floppy.github.io/dont-copy-that-floppy/docs/memory_map.html)
-
-> Transcendental → Axioms → First Principles → Architecture → Feedback → ∞
+![Design Philosophy](./Design_Philosophy.svg)
 </details>
 
 ---
