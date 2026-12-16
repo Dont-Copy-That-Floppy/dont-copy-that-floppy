@@ -23,11 +23,11 @@
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0C0E14', 'primaryTextColor': '#F8F5EC', 'primaryBorderColor': '#D4AF37', 'lineColor': '#D4AF37', 'secondaryColor': '#111622', 'tertiaryColor': '#07080C'}}}%%
 flowchart LR
-    CORE(["NULL // 0x01"]):::gold
-    SYS["Embedded & Firmware RE"]:::node
-    AI["Real-Time AI Pipelines<br/>LLMs · Whisper · TTS"]:::node
-    SEC["Traffic Flow & Cert Injection"]:::node
-    AXIOM{{"Coherence Under<br/>Constraint"}}:::cyan
+    CORE(["Level 4 Cerebelium"]):::gold
+    SYS["L_Kernel/TPM"]:::node
+    AI["Spontaneous Coherence Alignment"]:::node
+    SEC["Halt, and Catch Token"]:::node
+    AXIOM{{"It only works that<br/>way because you<br/>believe it does"}}:::cyan
 
     CORE ==> SYS
     CORE ==> AI
@@ -36,8 +36,8 @@ flowchart LR
     AI -.-> AXIOM
     SEC -.-> AXIOM
 
-    click CORE "[https://github.com/Dont-Copy-That-Floppy](https://github.com/Dont-Copy-That-Floppy)" "Inspect Profile"
-    click AXIOM "[https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:COHERENCE&body=Submit+this+issue+to+hash+your+handle+into+the+live+README+ledger](https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:COHERENCE&body=Submit+this+issue+to+hash+your+handle+into+the+live+README+ledger)." "Inject Entropy Signal"
+    click CORE "https://github.com/Dont-Copy-That-Floppy" "Inspect Profile" _blank
+    click AXIOM "https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:COHERENCE&body=Submit+this+issue+to+hash+your+handle+into+the+live+README+ledger" "Inject Entropy Signal" _blank
 
     classDef gold fill:#1B170A,stroke:#D4AF37,stroke-width:2px,color:#F8F5EC
     classDef node fill:#0C0E14,stroke:#52525B,stroke-width:1px,color:#E6E1D3
