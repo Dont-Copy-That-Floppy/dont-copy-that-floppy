@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
   <defs>
-    
+
     <linearGradient id="deus-sky" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#050403" />
       <stop offset="40%" stop-color="#120D07" />
@@ -15,17 +15,17 @@
       <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </radialGradient>
 
-    
+
     <pattern id="tri-mesh" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 0,40 L 20,0 L 40,40 Z M 0,0 L 40,0" fill="none" stroke="#F5A623" stroke-opacity="0.06" stroke-width="0.8" />
     </pattern>
 
-    
+
     <pattern id="visor-scan" width="4" height="4" patternUnits="userSpaceOnUse">
       <line x1="0" y1="0" x2="4" y2="0" stroke="#000000" stroke-opacity="0.2" stroke-width="1.5" />
     </pattern>
 
-    
+
     <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="3.5" result="blur" />
       <feMerge>
@@ -42,12 +42,12 @@
       </feMerge>
     </filter>
 
-    
+
     <g id="city-block">
-      
+
       <polygon points="180,520 180,85 275,115 275,465" fill="#0B0906" stroke="#3D2C16" stroke-width="1.5" />
       <polygon points="275,115 315,135 315,445 275,465" fill="#140F09" stroke="#523A1C" stroke-width="1" />
-      
+
       <g fill="#F5A623" fill-opacity="0.45">
         <rect x="200" y="135" width="55" height="3" />
         <rect x="200" y="150" width="38" height="2" />
@@ -58,10 +58,10 @@
         <rect x="285" y="220" width="18" height="4" fill="#FFD166" />
       </g>
 
-      
+
       <polygon points="780,520 780,75 685,110 685,465" fill="#0B0906" stroke="#3D2C16" stroke-width="1.5" />
       <polygon points="685,110 645,135 645,445 685,465" fill="#140F09" stroke="#523A1C" stroke-width="1" />
-      
+
       <g fill="#F5A623" fill-opacity="0.45">
         <rect x="705" y="130" width="55" height="3" />
         <rect x="720" y="148" width="40" height="2" />
@@ -73,14 +73,14 @@
       </g>
     </g>
 
-    
+
     <g id="pylon-arch">
-      
+
       <path d="M 330,185 L 385,145 L 575,145 L 630,185" fill="none" stroke="#2E2315" stroke-width="5" />
       <path d="M 330,185 L 385,145 L 575,145 L 630,185" fill="none" stroke="#F5A623" stroke-opacity="0.45" stroke-width="1.2" />
-      
+
       <polygon points="470,145 490,145 485,154 475,154" fill="#FFB833" />
-      
+
       <line x1="310" y1="455" x2="650" y2="455" stroke="#F5A623" stroke-opacity="0.22" stroke-width="1.5" />
     </g>
   </defs>
@@ -192,15 +192,15 @@
     }
   </style>
 
-  
+
   <rect width="960" height="600" fill="url(#deus-sky)" />
   <rect width="960" height="600" fill="url(#tri-mesh)" />
   <rect width="960" height="600" fill="url(#amber-haze)" />
 
-  
+
   <polygon points="0,290 0,195 95,195 95,230 190,230 190,165 270,165 270,245 365,245 365,270 435,270 435,290 525,290 525,270 595,270 595,240 690,240 690,170 770,170 770,225 865,225 865,190 960,190 960,290" fill="#090705" stroke="#2B1F11" stroke-width="1" />
 
-  
+
   <g stroke="#F5A623" stroke-opacity="0.16" stroke-width="1">
     <line x1="480" y1="290" x2="80" y2="600" />
     <line x1="480" y1="290" x2="280" y2="600" />
@@ -209,25 +209,25 @@
     <line x1="480" y1="290" x2="880" y2="600" />
   </g>
 
-  
+
   <line x1="480" y1="290" x2="480" y2="0" stroke="#FFB833" stroke-width="2.5" filter="url(#glow-amber)" />
   <line x1="472" y1="290" x2="445" y2="0" stroke="#F5A623" stroke-opacity="0.3" stroke-width="1" />
   <line x1="488" y1="290" x2="515" y2="0" stroke="#F5A623" stroke-opacity="0.3" stroke-width="1" />
 
-  
+
   <use href="#city-block" class="city-layer c-1" />
   <use href="#city-block" class="city-layer c-2" />
   <use href="#city-block" class="city-layer c-3" />
   <use href="#city-block" class="city-layer c-4" />
 
-  
+
   <use href="#pylon-arch" class="pylon py-1" />
   <use href="#pylon-arch" class="pylon py-2" />
   <use href="#pylon-arch" class="pylon py-3" />
   <use href="#pylon-arch" class="pylon py-4" />
 
-  
-  
+
+
   <g class="popup p-1">
     <g transform="translate(480, 215)">
       <polygon points="-118,-36 102,-36 118,-20 118,36 -102,36 -118,20" fill="#0B0906" fill-opacity="0.9" stroke="#FFB833" stroke-width="2" filter="url(#glow-amber)" />
@@ -238,7 +238,7 @@
     </g>
   </g>
 
-  
+
   <g class="popup p-2">
     <g transform="translate(635, 250)">
       <polygon points="-106,-36 90,-36 106,-20 106,36 -90,36 -106,20" fill="#0B0906" fill-opacity="0.9" stroke="#F5A623" stroke-width="2" filter="url(#glow-amber)" />
@@ -249,7 +249,7 @@
     </g>
   </g>
 
-  
+
   <g class="popup p-3">
     <g transform="translate(325, 250)">
       <polygon points="-122,-36 106,-36 122,-20 122,36 -106,36 -122,20" fill="#0B0906" fill-opacity="0.9" stroke="#FFB833" stroke-width="2" filter="url(#glow-amber)" />
@@ -260,7 +260,7 @@
     </g>
   </g>
 
-  
+
   <g class="popup p-4">
     <g transform="translate(635, 250)">
       <polygon points="-106,-36 90,-36 106,-20 106,36 -90,36 -106,20" fill="#0B0906" fill-opacity="0.9" stroke="#F5A623" stroke-width="2" filter="url(#glow-amber)" />
@@ -271,7 +271,7 @@
     </g>
   </g>
 
-  
+
   <g class="popup p-5">
     <g transform="translate(325, 250)">
       <polygon points="-106,-36 90,-36 106,-20 106,36 -90,36 -106,20" fill="#0B0906" fill-opacity="0.9" stroke="#FFB833" stroke-width="2" filter="url(#glow-amber)" />
@@ -282,44 +282,45 @@
     </g>
   </g>
 
-  
+
   <g class="gondola-sway">
-    
+
     <polygon points="0,0 960,0 870,64 600,64 560,86 400,86 360,64 90,64" fill="#0A0806" stroke="#3B2B17" stroke-width="1.5" />
-    
+
     <polygon points="430,0 530,0 515,72 445,72" fill="#16110B" stroke="#F5A623" stroke-opacity="0.6" stroke-width="1.2" />
     <rect x="462" y="56" width="36" height="4" fill="#FFB833" filter="url(#glow-gold-soft)" />
 
-    
+
     <polygon points="0,0 90,64 58,492 0,600" fill="#0B0906" stroke="#362715" stroke-width="1.5" />
     <polygon points="960,0 870,64 902,492 960,600" fill="#0B0906" stroke="#362715" stroke-width="1.5" />
 
-    
+
     <line x1="84" y1="74" x2="54" y2="482" stroke="#F5A623" stroke-opacity="0.45" stroke-width="1.5" />
     <line x1="876" y1="74" x2="906" y2="482" stroke="#F5A623" stroke-opacity="0.45" stroke-width="1.5" />
 
-    
+
     <path d="M 62,380 L 118,415 L 118,510" fill="none" stroke="#2E2214" stroke-width="6" stroke-linecap="round" />
     <path d="M 62,380 L 118,415 L 118,510" fill="none" stroke="#F5A623" stroke-opacity="0.5" stroke-width="1.2" />
     <path d="M 898,380 L 842,415 L 842,510" fill="none" stroke="#2E2214" stroke-width="6" stroke-linecap="round" />
     <path d="M 898,380 L 842,415 L 842,510" fill="none" stroke="#F5A623" stroke-opacity="0.5" stroke-width="1.2" />
 
-    
-    <text x="112" y="38" class="mono-gold">SARIF_TRANSIT // GONDOLA_07</text>
-    <text x="848" y="38" class="mono-muted" text-anchor="end">ALT: 420M // SPD: <tspan fill="#FFB833">64 KM/H</tspan></text>
 
-    
+    <text x="112" y="38" class="mono-gold">SARIF_TRANSIT // GONDOLA_07</text>
+    <text x="848" y="38" class="mono-muted" text-anchor="end">ALT: 420M // SPD: <tspan fill="#FFB833">64 KM/H</tspan>
+    </text>
+
+
     <polygon points="0,600 960,600 902,492 730,492 695,516 265,516 230,492 58,492" fill="#0B0906" stroke="#3B2B17" stroke-width="1.5" />
-    
+
     <path d="M 230,492 L 265,516 L 695,516 L 730,492" fill="none" stroke="#FFB833" stroke-opacity="0.65" stroke-width="1.5" filter="url(#glow-gold-soft)" />
 
-    
+
     <text x="95" y="542" class="mono-muted">CYCLE: 20.00S</text>
     <text x="95" y="558" class="mono-gold">SUSPENSION: LOCKED</text>
     <text x="865" y="542" class="mono-muted" text-anchor="end">SECTOR: HENGSHA_NET</text>
     <text x="865" y="558" class="mono-gold" text-anchor="end">OPTIC_SIM: ACTIVE</text>
 
-    
+
     <g transform="translate(215, 536)">
       <rect x="0" y="0" width="96" height="6" class="hud-seg s-1" />
       <rect x="108" y="0" width="96" height="6" class="hud-seg s-2" />
@@ -335,6 +336,6 @@
     </g>
   </g>
 
-  
+
   <rect width="960" height="600" fill="url(#visor-scan)" pointer-events="none" />
 </svg>

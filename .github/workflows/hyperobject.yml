@@ -1,0 +1,182 @@
+name: Hyperobject Multi-Engine Compiler
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  compile_mutation:
+    if: startsWith(github.event.issue.title, 'CMD:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile Cross-Engine Mutation
+        env:
+          ACTOR: ${{ github.event.issue.user.login }}
+          RAW_CMD: ${{ github.event.issue.title }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'EOF'
+          import hashlib, json, math, os, re
+
+          actor = re.sub(r"[^a-zA-Z0-9_-]", "", os.environ["ACTOR"]) or "anon"
+          cmd = os.environ["RAW_CMD"].strip().upper()
+          gen = int(os.environ["ISSUE_NUM"])
+          digest = hashlib.sha256(f"{actor}:{cmd}:{gen}".encode()).hexdigest()
+          seed_int = int(digest[:8], 16)
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              readme = f.read()
+          with open("hypercore_dark.svg", "r", encoding="utf-8") as f:
+              svg = f.read()
+
+          def norm(v1, v2, v3):
+              ux, uy, uz = v2[0]-v1[0], v2[1]-v1[1], v2[2]-v1[2]
+              wx, wy, wz = v3[0]-v1[0], v3[1]-v1[1], v3[2]-v1[2]
+              nx, ny, nz = uy*wz - uz*wy, uz*wx - ux*wz, ux*wy - uy*wx
+              mag = math.sqrt(nx*nx + ny*ny + nz*nz) or 1.0
+              return (nx/mag, ny/mag, nz/mag)
+
+          def facet(v1, v2, v3):
+              nx, ny, nz = norm(v1, v2, v3)
+              return (
+                  f"  facet normal {nx:.3f} {ny:.3f} {nz:.3f}\n"
+                  f"    outer loop\n"
+                  f"      vertex {v1[0]:.3f} {v1[1]:.3f} {v1[2]:.3f}\n"
+                  f"      vertex {v2[0]:.3f} {v2[1]:.3f} {v2[2]:.3f}\n"
+                  f"      vertex {v3[0]:.3f} {v3[1]:.3f} {v3[2]:.3f}\n"
+                  f"    endloop\n"
+                  f"  endfacet"
+              )
+
+          # 1. MUTATE 3D STL MONOLITH
+          if "MUTATE_MESH" in cmd:
+              sides = 6
+              twist = ((seed_int % 360) / 180.0) * math.pi
+              top = (0.0, 0.0, 2.1 + (seed_int % 7) * 0.12)
+              bot = (0.0, 0.0, -(2.1 + ((seed_int >> 4) % 7) * 0.12))
+              ring = []
+              for i in range(sides):
+                  ang = (2 * math.pi * i / sides) + twist
+                  b = int(digest[i*2:i*2+2], 16) / 255.0
+                  r = 0.75 + b * 0.75
+                  z_off = (b - 0.5) * 0.55
+                  ring.append((r * math.cos(ang), r * math.sin(ang), z_off))
+
+              faces = []
+              for i in range(sides):
+                  a, b = ring[i], ring[(i + 1) % sides]
+                  faces.append(facet(a, b, top))
+                  faces.append(facet(b, a, bot))
+
+              # Floating rotated crown shard
+              cz = top[2] + 0.85
+              cr = 0.45
+              ct, cb = (0.0, 0.0, cz + cr), (0.0, 0.0, cz - cr)
+              cring = [(cr*math.cos(twist + k*math.pi/2), cr*math.sin(twist + k*math.pi/2), cz) for k in range(4)]
+              for k in range(4):
+                  a, b = cring[k], cring[(k + 1) % 4]
+                  faces.append(facet(a, b, ct))
+                  faces.append(facet(b, a, cb))
+
+              stl_block = "```stl\nsolid hyperobject_monolith\n" + "\n".join(faces) + "\nendsolid hyperobject_monolith\n```"
+              readme = re.sub(
+                  r"(<!-- STL:START -->\n).*?(\n<!-- STL:END -->)",
+                  lambda m: m.group(1) + stl_block + m.group(2),
+                  readme,
+                  flags=re.S
+              )
+
+          # 2. MUTATE SVG SHADER SEED & NEURAL WAVEFORM
+          if "SHIFT_PHASE" in cmd or "MUTATE_MESH" in cmd:
+              f1 = 0.008 + (seed_int % 20) * 0.001
+              f2 = 0.025 + ((seed_int >> 8) % 35) * 0.001
+              turbulence = (
+                  f'<feTurbulence type="fractalNoise" baseFrequency="{f1:.3f} {f2:.3f}" '
+                  f'numOctaves="2" seed="{seed_int % 999}" result="noise">\n'
+                  f'        <animate attributeName="baseFrequency" values="{f1:.3f} {f2:.3f}; '
+                  f'{f1+0.012:.3f} {f2+0.022:.3f}; {f1:.3f} {f2:.3f}" dur="8s" repeatCount="indefinite"/>\n'
+                  f'      </feTurbulence>'
+              )
+              svg = re.sub(
+                  r"(<!-- SEED:START -->\n\s*).*?(\n\s*<!-- SEED:END -->)",
+                  lambda m: m.group(1) + turbulence + m.group(2),
+                  svg,
+                  flags=re.S
+              )
+              y1 = 210 + (int(digest[0:2], 16) % 90)
+              y2 = 220 + (int(digest[2:4], 16) % 85)
+              y3 = 200 + (int(digest[4:6], 16) % 100)
+              waves = (
+                  f'<path d="M 0 {y1} Q 140 {y2-45} 280 {y2} T 560 {y3} T 860 {y1}" stroke="#D4AF37" stroke-width="2.2" fill="none"/>\n'
+                  f'    <path d="M 0 {y2} Q 180 {y3+40} 360 {y1} T 640 {y2} T 860 {y3}" stroke="#00F0FF" stroke-width="1.6" fill="none"/>'
+              )
+              svg = re.sub(
+                  r"(<!-- WAVE:START -->\n\s*).*?(\n\s*<!-- WAVE:END -->)",
+                  lambda m: m.group(1) + waves + m.group(2),
+                  svg,
+                  flags=re.S
+              )
+
+          # 3. INJECT VISITOR NODE INTO INTERACTIVE GEOJSON MAP
+          if "INJECT_NODE" in cmd:
+              geo_match = re.search(r"<!-- GEO:START -->\n```geojson\n(.*?)\n```\n<!-- GEO:END -->", readme, re.S)
+              if geo_match:
+                  data = json.loads(geo_match.group(1))
+                  lon = round(((int(digest[0:4], 16) / 65535.0) * 300.0) - 150.0, 2)
+                  lat = round(((int(digest[4:8], 16) / 65535.0) * 110.0) - 45.0, 2)
+                  data["features"].append({
+                      "type": "Feature",
+                      "properties": {"node": f"@{actor}", "hash": f"0x{digest[:8]}", "marker-color": "#F43F5E", "marker-size": "small"},
+                      "geometry": {"type": "Point", "coordinates": [lon, lat]}
+                  })
+                  data["features"].append({
+                      "type": "Feature",
+                      "properties": {"link": f"@{actor}->ROOT", "stroke": "#00F0FF", "stroke-width": 1.5, "stroke-opacity": 0.75},
+                      "geometry": {"type": "LineString", "coordinates": [[8.54, 47.37], [lon, lat]]}
+                  })
+                  # Keep latest 18 features so map stays crisp
+                  if len(data["features"]) > 18:
+                      data["features"] = data["features"][:4] + data["features"][-14:]
+                  geo_block = "```geojson\n" + json.dumps(data, indent=2) + "\n```"
+                  readme = re.sub(
+                      r"(<!-- GEO:START -->\n).*?(\n<!-- GEO:END -->)",
+                      lambda m: m.group(1) + geo_block + m.group(2),
+                      readme,
+                      flags=re.S
+                  )
+
+          # Update generation counter in SVG header
+          svg = re.sub(
+              r"(<!-- STATE:START -->\n\s*).*?(\n\s*<!-- STATE:END -->)",
+              lambda m: m.group(1) + f"<div>GENERATION: 0x{gen:04X} // ENTROPY: {digest[:8].upper()} // LAST: @{actor}</div>" + m.group(2),
+              svg,
+              flags=re.S
+          )
+
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(readme)
+          with open("hypercore_dark.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
+          EOF
+
+      - name: Commit Compiled Artifact
+        run: |
+          git config user.name "hyperobject-compiler[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md hypercore_dark.svg
+          git commit -m "compile: ${{ github.event.issue.title }} via @${{ github.event.issue.user.login }}"
+          git push
+
+      - name: Close Trigger Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --body "Mutation compiled into README (3D STL / GeoJSON) and SVG shader."
+          gh issue close "$ISSUE_NUM"

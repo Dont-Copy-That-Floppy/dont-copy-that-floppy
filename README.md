@@ -6,49 +6,76 @@
   </picture>
 </p>
 
-
-<div align="center">
-  <img src="https://img.shields.io/badge/AI-ConsciousMemory-blueviolet?style=flat-square&logo=OpenAI&logoColor=white" />
-  <img src="https://img.shields.io/badge/Stack-FullSystemHack-green?style=flat-square&logo=linux" />
-  <img src="https://img.shields.io/badge/DeusEx-Modder-critical?style=flat-square&logo=crystal" />
-</div>
-
 ---
-![System Core](./system_core.svg)
-(this is a svg btw)
----
-### 🧠 Profile Snapshot
 
-
-- 🛠️ Full-Stack & Embedded Systems Architect  
-- 🤖 AI Infrastructure Engineer (LLMs, TTS, Whisper, real-time pipelines)  
-- 🔐 Cert injection, Proxy hijacking, Traffic flow, API security
-- 📡 Firmware RE and extension
-- 🧬 Futurism | Ontology | CyberSec
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./svgs/hypercore_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./svgs/dossier_light.svg">
+    <img alt="NULL // Hyperobject Core" src="./svgs/hypercore_dark.svg" width="860">
+  </picture>
+</p>
 
 ---
 
-##  🖥️  Terminal Profile
+### Interactive Ontology Graph
 
-```bash
-$ whoami
-Null // Engineer. Artist. Thinker.
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0C0E14', 'primaryTextColor': '#F8F5EC', 'primaryBorderColor': '#D4AF37', 'lineColor': '#D4AF37', 'secondaryColor': '#111622', 'tertiaryColor': '#07080C'}}}%%
+flowchart LR
+    CORE(["NULL // 0x01"]):::gold
+    SYS["Embedded & Firmware RE"]:::node
+    AI["Real-Time AI Pipelines<br/>LLMs · Whisper · TTS"]:::node
+    SEC["Traffic Flow & Cert Injection"]:::node
+    AXIOM{{"Coherence Under<br/>Constraint"}}:::cyan
 
-$ cat beliefs.txt
-- Code should be minimalist, deterministic, and inspectable.
-- Intelligence emerges from coherence under constraint.
-- Systems should always easier to maintain than build.
+    CORE ==> SYS
+    CORE ==> AI
+    CORE ==> SEC
+    SYS -.-> AXIOM
+    AI -.-> AXIOM
+    SEC -.-> AXIOM
 
-$ sudo patch reality
-[✔] Applied successfully.
-````
+    click CORE "[https://github.com/Dont-Copy-That-Floppy](https://github.com/Dont-Copy-That-Floppy)" "Inspect Profile"
+    click AXIOM "[https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:COHERENCE&body=Submit+this+issue+to+hash+your+handle+into+the+live+README+ledger](https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:COHERENCE&body=Submit+this+issue+to+hash+your+handle+into+the+live+README+ledger)." "Inject Entropy Signal"
+
+    classDef gold fill:#1B170A,stroke:#D4AF37,stroke-width:2px,color:#F8F5EC
+    classDef node fill:#0C0E14,stroke:#52525B,stroke-width:1px,color:#E6E1D3
+    classDef cyan fill:#071A1F,stroke:#00F0FF,stroke-width:1.5px,color:#00F0FF
+```
 
 ---
-<details>
-![Design Philosophy](./Design_Philosophy.svg)
-(so is this)
-</details>
-![Design Philosophy](./Design_Philosophy.svg)
+
+### Live Signal Injection (Zero-Backend State Machine)
+
+Click a channel below and submit the pre-filled Issue. A GitHub Action intercepts the event, deterministically hashes your handle, writes your trace into the ledger below, and closes the issue automatically.
+
+<p align="center">
+  <a href="https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:PULSE&body=Click+%22Submit+new+issue%22+to+inject+a+deterministic+entropy+pulse+into+the+README.">
+    <img src="https://img.shields.io/badge/INJECT-ENTROPY_PULSE-D4AF37?style=for-the-badge&labelColor=07080C" alt="Inject Pulse" />
+  </a>
+  <a href="https://github.com/Dont-Copy-That-Floppy/dont-copy-that-floppy/issues/new?title=INJECT:SYNC&body=Click+%22Submit+new+issue%22+to+synchronize+your+node+signature.">
+    <img src="https://img.shields.io/badge/SYNC-NODE_SIGNATURE-00F0FF?style=for-the-badge&labelColor=07080C" alt="Sync Node" />
+  </a>
+</p>
+
+<!-- SIGNAL:START -->
+
+| UTC Timestamp | Node    | Channel | Deterministic Hash |
+| :------------ | :------ | :------ | :----------------- |
+| `GENESIS`     | `@null` | `INIT`  | `0x4e554c4c`       |
+
+<!-- SIGNAL:END -->
+
+---
+
+<summary><code>[ SECTOR 0x02 ]</code> Expand Design Philosophy Schematic</summary>
+
+  <br />
+  <p align="center">
+    <img src="./svgs/Design_Philosophy_v1.svg" alt="Design Philosophy" />
+  </p>
+
 ---
 
 ### 📡 Connect

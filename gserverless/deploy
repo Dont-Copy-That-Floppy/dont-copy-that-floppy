@@ -1,0 +1,6 @@
+gcloud run deploy telemetry-svg \
+  --source . \
+  --function telemetry \
+  --base-image nodejs26 \
+  --region us-central1 \
+  --allow-unauthenticated

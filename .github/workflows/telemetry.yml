@@ -1,0 +1,56 @@
+name: Telemetry Strip Cron
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update_telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Synthesize telemetry.svg
+        run: |
+          python3 - <<'EOF'
+          import time, uuid
+
+          now = int(time.time())
+          hex_epoch = f"0x{now:X}"
+          nonce = uuid.uuid4().hex[:8].upper()
+          utc_time = time.strftime("%H:%MZ", time.gmtime(now))
+
+          bars = "\n  ".join(
+              f'<rect x="{632 + i * 7.5:g}" y="{32 - (6 + (now * (i + 7) * 31) % 24)}" '
+              f'width="4" height="{6 + (now * (i + 7) * 31) % 24}" '
+              f'fill="{"#00F0FF" if i % 4 == 0 else "#D4AF37"}" opacity="0.85"/>'
+              for i in range(28)
+          )
+
+          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 44" width="860" height="44" fill="none">
+            <rect width="860" height="44" rx="6" fill="#080A10" stroke="#D4AF37" stroke-opacity="0.35"/>
+            <circle cx="20" cy="22" r="4" fill="#00F0FF">
+              <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+            </circle>
+            <text x="34" y="26" fill="#D4AF37" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.4">
+              GH-ACTION STREAM // SYNC:{utc_time} // EPOCH:{hex_epoch} // NONCE:{nonce}
+            </text>
+            {bars}
+          </svg>
+          """
+
+          with open("/svgs/telemetry.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
+          EOF
+
+      - name: Commit updated telemetry.svg
+        run: |
+          git config user.name "telemetry-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telemetry.svg
+          git diff --staged --quiet || git commit -m "telemetry: sync ${GITHUB_RUN_NUMBER}"
+          git push

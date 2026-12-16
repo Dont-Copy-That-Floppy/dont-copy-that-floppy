@@ -1,0 +1,62 @@
+name: Palimpsest Signal Mutator
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  mutate:
+    if: startsWith(github.event.issue.title, 'INJECT:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute Deterministic Hash and Patch README
+        env:
+          ACTOR: ${{ github.event.issue.user.login }}
+          RAW_TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 - <<'EOF'
+          import datetime, hashlib, os, re
+
+          actor = re.sub(r"[^a-zA-Z0-9_-]", "", os.environ["ACTOR"]) or "anon"
+          channel = re.sub(r"[^A-Z0-9_-]", "", os.environ["RAW_TITLE"].replace("INJECT:", "").upper())[:16] or "PULSE"
+          ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%MZ")
+          digest = "0x" + hashlib.sha256(f"{actor}:{channel}:{ts}".encode()).hexdigest()[:8]
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          pattern = re.compile(r"(<!-- SIGNAL:START -->\n\|.*?\n\|.*?\n)(.*?)(<!-- SIGNAL:END -->)", re.S)
+          match = pattern.search(content)
+          if not match:
+              raise SystemExit("Signal anchors not found")
+
+          existing_rows = [r for r in match.group(2).strip().splitlines() if r.strip()]
+          new_row = f"| `{ts}` | `@{actor}` | `{channel}` | `{digest}` |"
+          updated_rows = ([new_row] + existing_rows)[:6]
+
+          patched = pattern.sub(rf"\1" + "\n".join(updated_rows) + "\n\\3", content)
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(patched)
+          EOF
+
+      - name: Commit Mutation
+        run: |
+          git config user.name "null-core[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "signal: inject trace from @${{ github.event.issue.user.login }}"
+          git push
+
+      - name: Close Trigger Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUM" --body "Signal accepted and hashed into the README ledger."
+          gh issue close "$ISSUE_NUM"

@@ -1,0 +1,596 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+
+    <clipPath id="viewport-clip">
+      <rect x="0" y="0" width="960" height="600" />
+    </clipPath>
+
+
+    <linearGradient id="deus-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#040302" />
+      <stop offset="36%" stop-color="#110C06" />
+      <stop offset="49%" stop-color="#2E1E0B" />
+      <stop offset="56%" stop-color="#171007" />
+      <stop offset="100%" stop-color="#040302" />
+    </linearGradient>
+
+    <radialGradient id="amber-horizon" cx="50%" cy="48.3%" r="42%">
+      <stop offset="0%" stop-color="#FFC44D" stop-opacity="0.38" />
+      <stop offset="38%" stop-color="#D97706" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+
+    <linearGradient id="abyss-fog" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5A623" stop-opacity="0" />
+      <stop offset="50%" stop-color="#F5A623" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#050403" stop-opacity="0.95" />
+    </linearGradient>
+
+
+    <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE099" stop-opacity="0.06" />
+      <stop offset="30%" stop-color="#FFE099" stop-opacity="0" />
+      <stop offset="70%" stop-color="#F5A623" stop-opacity="0" />
+      <stop offset="100%" stop-color="#F5A623" stop-opacity="0.05" />
+    </linearGradient>
+
+
+    <pattern id="tri-mesh" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 0,44 L 22,0 L 44,44 Z M 0,0 L 44,0" fill="none" stroke="#F5A623" stroke-opacity="0.055" stroke-width="0.8" />
+    </pattern>
+
+
+    <pattern id="win-grid" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="3" fill="#F5A623" fill-opacity="0.28" />
+      <rect x="2" y="7" width="4" height="1.5" fill="#FFD166" fill-opacity="0.14" />
+    </pattern>
+
+
+    <pattern id="visor-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#000000" stroke-opacity="0.2" stroke-width="1.5" />
+    </pattern>
+
+
+    <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glow-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+
+    <g id="city-block-a">
+
+      <path d="M 270,188 L 690,188 L 690,204 L 270,204 Z" fill="#100C07" stroke="#4F381B" stroke-width="1.2" />
+      <line x1="270" y1="196" x2="690" y2="196" stroke="#FFB833" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="14 8" />
+
+      <path d="M 290,204 L 320,224 L 350,204 M 610,204 L 640,224 L 670,204" fill="none" stroke="#3D2B14" stroke-width="1.5" />
+
+
+      <polygon points="100,560 100,60 235,95 235,510" fill="#0A0805" stroke="#3E2C16" stroke-width="1.5" />
+      <polygon points="235,95 292,126 292,475 235,510" fill="#15100A" stroke="#593F1E" stroke-width="1.2" />
+
+      <polygon points="140,70 140,42 215,58 215,90" fill="#120E08" stroke="#4A3519" stroke-width="1" />
+      <line x1="178" y1="48" x2="178" y2="16" stroke="#8C6735" stroke-width="1.2" />
+      <circle cx="178" cy="16" r="2.5" fill="#FFB833" class="beacon" />
+
+      <polygon points="120,105 220,128 220,440 120,460" fill="url(#win-grid)" />
+
+      <line x1="246" y1="108" x2="246" y2="495" stroke="#FFB833" stroke-opacity="0.55" stroke-width="2" />
+
+      <g transform="translate(292, 232)">
+        <line x1="0" y1="-16" x2="14" y2="-16" stroke="#6E4E24" stroke-width="1.5" />
+        <line x1="0" y1="18" x2="14" y2="18" stroke="#6E4E24" stroke-width="1.5" />
+        <polygon points="14,-28 68,-18 68,26 14,32" fill="#F5A623" fill-opacity="0.14" stroke="#FFB833" stroke-width="1.2" />
+        <polygon points="24,-10 56,-4 40,16" fill="none" stroke="#FFD166" stroke-width="1" stroke-opacity="0.8" />
+        <line x1="22" y1="20" x2="58" y2="16" stroke="#FFB833" stroke-width="2" />
+      </g>
+
+
+      <polygon points="860,560 860,52 725,92 725,510" fill="#0A0805" stroke="#3E2C16" stroke-width="1.5" />
+      <polygon points="725,92 668,126 668,475 725,510" fill="#15100A" stroke="#593F1E" stroke-width="1.2" />
+
+      <polygon points="740,115 840,95 840,455 740,435" fill="url(#win-grid)" />
+
+      <line x1="714" y1="105" x2="714" y2="495" stroke="#FFB833" stroke-opacity="0.55" stroke-width="2" />
+
+      <g transform="translate(668, 260)">
+        <polygon points="-14,-34 -60,-22 -60,28 -14,36" fill="#FFB833" fill-opacity="0.12" stroke="#F5A623" stroke-width="1.2" />
+        <rect x="-52" y="-12" width="30" height="3" fill="#FFD166" fill-opacity="0.85" />
+        <rect x="-52" y="-4" width="22" height="2" fill="#F5A623" fill-opacity="0.6" />
+        <rect x="-52" y="4" width="28" height="2" fill="#F5A623" fill-opacity="0.6" />
+        <rect x="-52" y="12" width="18" height="3" fill="#FFB833" fill-opacity="0.8" />
+      </g>
+    </g>
+
+
+    <g id="city-block-b">
+
+      <polygon points="70,560 70,80 210,115 210,515" fill="#0B0906" stroke="#3A2814" stroke-width="1.5" />
+      <polygon points="210,115 280,148 280,468 210,515" fill="#17110A" stroke="#5C411F" stroke-width="1.2" />
+
+      <polygon points="280,350 365,495 335,495 262,375" fill="#120D08" stroke="#4D361A" stroke-width="1.2" />
+
+      <g fill="#FFB833" fill-opacity="0.55">
+        <rect x="224" y="158" width="42" height="3" />
+        <rect x="224" y="170" width="30" height="2" />
+        <rect x="224" y="210" width="44" height="4" fill="#FFD166" />
+        <rect x="224" y="255" width="36" height="2" />
+        <rect x="224" y="295" width="44" height="3" />
+        <rect x="224" y="335" width="28" height="2" />
+      </g>
+
+
+      <polygon points="890,560 890,72 750,112 750,515" fill="#0B0906" stroke="#3A2814" stroke-width="1.5" />
+      <polygon points="750,112 680,148 680,468 750,515" fill="#17110A" stroke="#5C411F" stroke-width="1.2" />
+      <polygon points="680,350 595,495 625,495 698,375" fill="#120D08" stroke="#4D361A" stroke-width="1.2" />
+
+      <line x1="780" y1="98" x2="780" y2="48" stroke="#8C6735" stroke-width="1.2" />
+      <circle cx="780" cy="48" r="2.5" fill="#FFB833" class="beacon" />
+
+      <g fill="#FFB833" fill-opacity="0.55">
+        <rect x="694" y="162" width="42" height="3" />
+        <rect x="706" y="176" width="30" height="2" />
+        <rect x="692" y="220" width="44" height="4" fill="#FFD166" />
+        <rect x="700" y="268" width="36" height="2" />
+        <rect x="692" y="310" width="44" height="3" />
+      </g>
+
+
+      <line x1="280" y1="468" x2="680" y2="468" stroke="#F5A623" stroke-opacity="0.28" stroke-width="1.5" />
+    </g>
+
+
+    <g id="pylon-arch">
+      <path d="M 325,180 L 385,138 L 575,138 L 635,180" fill="none" stroke="#2B2012" stroke-width="5.5" />
+      <path d="M 325,180 L 385,138 L 575,138 L 635,180" fill="none" stroke="#F5A623" stroke-opacity="0.5" stroke-width="1.2" />
+
+      <polygon points="468,138 492,138 486,149 474,149" fill="#FFB833" />
+      <line x1="480" y1="149" x2="480" y2="162" stroke="#FFD166" stroke-width="1.5" />
+    </g>
+
+
+    <g id="data-motes" fill="#FFD166">
+      <polygon points="390,260 394,257 398,260 394,263" fill-opacity="0.7" />
+      <polygon points="565,245 569,242 573,245 569,248" fill-opacity="0.6" />
+      <polygon points="440,340 443,338 446,340 443,342" fill-opacity="0.5" />
+      <polygon points="530,320 534,317 538,320 534,323" fill-opacity="0.75" />
+      <polygon points="415,215 418,213 421,215 418,217" fill-opacity="0.55" />
+    </g>
+  </defs>
+
+  <style>
+    .title-deus {
+      font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 2.6px;
+      fill: #FFF5E4;
+    }
+    .mono-gold {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      fill: #F5A623;
+    }
+    .mono-muted {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 8.5px;
+      letter-spacing: 1.4px;
+      fill: #8C7355;
+    }
+    .mono-micro {
+      font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
+      fill: #B8986E;
+    }
+
+    /* ============ ASYMMETRIC TURN CHOREOGRAPHY (20.00s SEAMLESS) ============ */
+    /* Route: RIGHT -&gt; LEFT -&gt; LEFT -&gt; RIGHT -&gt; RIGHT -&gt; Return to Center */
+
+    /* Distant Skyline Parallax (Subtle horizontal pan) */
+    .skyline-turn {
+      transform-origin: 480px 290px;
+      animation: skylinePan 20s ease-in-out infinite;
+    }
+    @keyframes skylinePan {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      11%      { transform: translate(-52px, 2px) rotate(-0.8deg); }
+      21%      { transform: translate(8px, 0px) rotate(0.2deg); }
+      31%      { transform: translate(56px, 2px) rotate(0.9deg); }
+      41%      { transform: translate(16px, 0px) rotate(0.2deg); }
+      51%      { transform: translate(62px, 3px) rotate(1.0deg); }
+      62%      { transform: translate(-12px, 0px) rotate(-0.3deg); }
+      71%      { transform: translate(-58px, 2px) rotate(-0.9deg); }
+      81%      { transform: translate(-14px, 0px) rotate(-0.2deg); }
+      90%      { transform: translate(-44px, 1px) rotate(-0.7deg); }
+    }
+
+    /* Active City Canyon Parallax (Stronger pan &amp; roll reveals HUD on the other side) */
+    .canyon-turn {
+      transform-origin: 480px 290px;
+      animation: canyonPan 20s ease-in-out infinite;
+    }
+    @keyframes canyonPan {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      11%      { transform: translate(-116px, 4px) rotate(-1.8deg); }
+      21%      { transform: translate(16px, 0px) rotate(0.4deg); }
+      31%      { transform: translate(120px, 4px) rotate(2.0deg); }
+      41%      { transform: translate(32px, 0px) rotate(0.3deg); }
+      51%      { transform: translate(130px, 5px) rotate(2.2deg); }
+      62%      { transform: translate(-24px, 0px) rotate(-0.5deg); }
+      71%      { transform: translate(-124px, 5px) rotate(-2.0deg); }
+      81%      { transform: translate(-26px, 0px) rotate(-0.3deg); }
+      90%      { transform: translate(-94px, 3px) rotate(-1.4deg); }
+    }
+
+    /* Gondola Cabin Pendulum Bank Into Turns (20.00s matched to canyonPan) */
+    .gondola-bank {
+      transform-origin: 480px 0px;
+      animation: cabinBank 20s ease-in-out infinite;
+    }
+    @keyframes cabinBank {
+      0%, 100% { transform: rotate(0deg) translateX(0px); }
+      11%      { transform: rotate(1.5deg) translateX(-7px); }
+      21%      { transform: rotate(-0.3deg) translateX(2px); }
+      31%      { transform: rotate(-1.7deg) translateX(8px); }
+      41%      { transform: rotate(-0.3deg) translateX(2px); }
+      51%      { transform: rotate(-1.9deg) translateX(9px); }
+      62%      { transform: rotate(0.4deg) translateX(-2px); }
+      71%      { transform: rotate(1.7deg) translateX(-8px); }
+      81%      { transform: rotate(0.3deg) translateX(-2px); }
+      90%      { transform: rotate(1.2deg) translateX(-6px); }
+    }
+
+    /* Gentle Suspension Bob (5.0s harmonic = 4x per 20s loop) */
+    .gondola-bob {
+      animation: cabinBob 5s ease-in-out infinite;
+    }
+    @keyframes cabinBob {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(2.5px); }
+    }
+
+    /* ============ MOVING PARALLAX CITY &amp; TRAFFIC ============ */
+    /* City Canyon Blocks (10.0s harmonic = 2x per 20s loop) */
+    .city-layer {
+      transform-origin: 480px 290px;
+      animation: cityGlide 10s cubic-bezier(0.65, 0, 0.88, 0.45) infinite;
+    }
+    .c-1 { animation-delay: 0s; }
+    .c-2 { animation-delay: -2.5s; }
+    .c-3 { animation-delay: -5.0s; }
+    .c-4 { animation-delay: -7.5s; }
+
+    @keyframes cityGlide {
+      0%   { transform: scale(0.08); opacity: 0; }
+      16%  { opacity: 0.78; }
+      84%  { opacity: 1; }
+      100% { transform: scale(2.45); opacity: 0; }
+    }
+
+    /* Overhead Pylons (4.0s harmonic = 5x per 20s loop) */
+    .pylon {
+      transform-origin: 480px 290px;
+      animation: pylonPass 4s cubic-bezier(0.68, 0, 0.9, 0.48) infinite;
+    }
+    .py-1 { animation-delay: 0s; }
+    .py-2 { animation-delay: -1.0s; }
+    .py-3 { animation-delay: -2.0s; }
+    .py-4 { animation-delay: -3.0s; }
+
+    @keyframes pylonPass {
+      0%   { transform: scale(0.05); opacity: 0; }
+      18%  { opacity: 0.85; }
+      85%  { opacity: 1; }
+      100% { transform: scale(2.75); opacity: 0; }
+    }
+
+    /* Drifting Golden Data Motes (10.0s harmonic) */
+    .motes {
+      transform-origin: 480px 290px;
+      animation: moteDrift 10s linear infinite;
+    }
+    .m-1 { animation-delay: 0s; }
+    .m-2 { animation-delay: -5s; }
+    @keyframes moteDrift {
+      0%   { transform: scale(0.35); opacity: 0; }
+      25%  { opacity: 0.8; }
+      80%  { opacity: 0.7; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    /* Cross-Canyon Autonomous Traffic (5.0s and 4.0s harmonics) */
+    .traffic-r { animation: flyRight 5s linear infinite; }
+    .traffic-l { animation: flyLeft 4s linear infinite; }
+    @keyframes flyRight {
+      0%   { transform: translateX(-280px); opacity: 0; }
+      15%  { opacity: 0.9; }
+      85%  { opacity: 0.9; }
+      100% { transform: translateX(360px); opacity: 0; }
+    }
+    @keyframes flyLeft {
+      0%   { transform: translateX(360px); opacity: 0; }
+      15%  { opacity: 0.85; }
+      85%  { opacity: 0.85; }
+      100% { transform: translateX(-280px); opacity: 0; }
+    }
+
+    /* Rooftop Warning Beacons (2.0s harmonic = 10x per 20s loop) */
+    .beacon { animation: beaconBlink 2s ease-in-out infinite; }
+    @keyframes beaconBlink {
+      0%, 100% { opacity: 0.2; }
+      50%      { opacity: 1; }
+    }
+
+    /* ============ 5 AR SIMULATION POPUPS (REVEALED AROUND EACH TURN) ============ */
+    .popup {
+      transform-origin: 480px 290px;
+      animation: popupReveal 20s linear infinite;
+    }
+    .p-1 { animation-delay: 0s; }
+    .p-2 { animation-delay: -16s; }
+    .p-3 { animation-delay: -12s; }
+    .p-4 { animation-delay: -8s; }
+    .p-5 { animation-delay: -4s; }
+
+    /* Waits until turn begins to clear corner, emerges smoothly, holds in view, drifts past */
+    @keyframes popupReveal {
+      0%   { transform: scale(0.06); opacity: 0; }
+      5%   { transform: scale(0.38); opacity: 0.55; }
+      10%  { transform: scale(0.95); opacity: 1; }
+      15%  { transform: scale(1.04); opacity: 1; }
+      20%  { transform: scale(1.95); opacity: 0; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+
+    /* ============ GONDOLA DECK HUD &amp; TURN INDICATORS ============ */
+    .hud-seg { animation: segGold 20s linear infinite; }
+    .s-1 { animation-delay: 0s; }
+    .s-2 { animation-delay: -16s; }
+    .s-3 { animation-delay: -12s; }
+    .s-4 { animation-delay: -8s; }
+    .s-5 { animation-delay: -4s; }
+
+    @keyframes segGold {
+      0%, 19%   { fill: #FFB833; fill-opacity: 1; }
+      20%, 100% { fill: #2B2114; fill-opacity: 0.7; }
+    }
+
+    /* Steering Vector Chevrons Synced to Route (R -&gt; L -&gt; L -&gt; R -&gt; R) */
+    .nav-right { animation: blinkRight 20s linear infinite; }
+    .nav-left  { animation: blinkLeft 20s linear infinite; }
+
+    @keyframes blinkRight {
+      0%, 18%, 62%, 78%, 82%, 95% { fill: #FFB833; fill-opacity: 1; }
+      19%, 61%, 79%, 81%, 96%, 100% { fill: #3A2B18; fill-opacity: 0.45; }
+    }
+    @keyframes blinkLeft {
+      21%, 38%, 42%, 58% { fill: #FFB833; fill-opacity: 1; }
+      0%, 20%, 39%, 41%, 59%, 100% { fill: #3A2B18; fill-opacity: 0.45; }
+    }
+  </style>
+
+
+  <g clip-path="url(#viewport-clip)">
+
+    <rect x="-260" y="-120" width="1480" height="840" fill="url(#deus-sky)" />
+    <rect x="-260" y="-120" width="1480" height="840" fill="url(#tri-mesh)" />
+
+
+    <g class="skyline-turn">
+      <rect x="-260" y="-120" width="1480" height="840" fill="url(#amber-horizon)" />
+
+
+      <g fill="#0A0805" stroke="#2D2010" stroke-width="1">
+        <polygon points="-160,315 -40,120 80,120 200,315" />
+        <polygon points="310,315 390,155 445,155 510,315" fill="#0D0906" />
+        <polygon points="560,315 650,130 740,130 850,315" />
+        <polygon points="880,315 980,105 1120,315" />
+      </g>
+
+
+      <polygon points="-240,315 -240,175 -150,175 -150,210 -80,210 -80,145 10,145 10,225 90,225 90,160 175,160 175,235 260,235 260,195 335,195 335,255 425,255 425,275 535,275 535,250 615,250 615,190 695,190 695,235 785,235 785,155 875,155 875,220 960,220 960,150 1060,150 1060,205 1200,205 1200,315" fill="#070504" stroke="#362613" stroke-width="1" />
+
+
+      <g fill="#F5A623" fill-opacity="0.45">
+        <rect x="-65" y="160" width="55" height="2.5" />
+        <rect x="108" y="176" width="48" height="2" />
+        <rect x="276" y="210" width="42" height="2" />
+        <rect x="630" y="205" width="46" height="2" />
+        <rect x="802" y="172" width="54" height="2.5" />
+        <rect x="975" y="168" width="60" height="2.5" />
+      </g>
+      <circle cx="132" cy="148" r="2" fill="#FFB833" class="beacon" />
+      <circle cx="830" cy="142" r="2" fill="#FFB833" class="beacon" />
+      <circle cx="418" cy="150" r="2" fill="#FFB833" class="beacon" />
+
+
+      <g class="traffic-r" filter="url(#glow-soft)">
+        <rect x="340" y="222" width="22" height="2" fill="#FFD166" />
+        <rect x="364" y="222" width="5" height="2" fill="#FFF5E4" />
+        <rect x="520" y="266" width="16" height="1.5" fill="#F5A623" />
+      </g>
+      <g class="traffic-l" filter="url(#glow-soft)">
+        <rect x="560" y="244" width="20" height="2" fill="#FFB833" />
+        <rect x="554" y="244" width="4" height="2" fill="#FFF5E4" />
+        <rect x="410" y="206" width="14" height="1.5" fill="#F5A623" />
+      </g>
+    </g>
+
+
+    <g class="canyon-turn">
+
+      <rect x="-260" y="290" width="1480" height="400" fill="url(#abyss-fog)" />
+      <g stroke="#F5A623" stroke-opacity="0.18" stroke-width="1">
+        <line x1="480" y1="290" x2="-120" y2="640" />
+        <line x1="480" y1="290" x2="140" y2="640" />
+        <line x1="480" y1="290" x2="320" y2="640" />
+        <line x1="480" y1="290" x2="480" y2="640" stroke-dasharray="8 12" />
+        <line x1="480" y1="290" x2="640" y2="640" />
+        <line x1="480" y1="290" x2="820" y2="640" />
+        <line x1="480" y1="290" x2="1080" y2="640" />
+      </g>
+
+
+      <line x1="480" y1="290" x2="480" y2="-80" stroke="#FFB833" stroke-width="2.5" filter="url(#glow-amber)" />
+      <line x1="471" y1="290" x2="438" y2="-80" stroke="#F5A623" stroke-opacity="0.32" stroke-width="1" />
+      <line x1="489" y1="290" x2="522" y2="-80" stroke="#F5A623" stroke-opacity="0.32" stroke-width="1" />
+
+
+      <use href="#city-block-a" class="city-layer c-1" />
+      <use href="#city-block-b" class="city-layer c-2" />
+      <use href="#city-block-a" class="city-layer c-3" />
+      <use href="#city-block-b" class="city-layer c-4" />
+
+
+      <use href="#pylon-arch" class="pylon py-1" />
+      <use href="#pylon-arch" class="pylon py-2" />
+      <use href="#pylon-arch" class="pylon py-3" />
+      <use href="#pylon-arch" class="pylon py-4" />
+
+
+      <use href="#data-motes" class="motes m-1" />
+      <use href="#data-motes" class="motes m-2" />
+
+
+
+      <g class="popup p-1">
+        <g transform="translate(600, 232)">
+          <polygon points="-118,-36 102,-36 118,-20 118,36 -102,36 -118,20" fill="#0B0906" fill-opacity="0.92" stroke="#FFB833" stroke-width="2" filter="url(#glow-amber)" />
+          <polygon points="-118,-36 102,-36 110,-28 -118,-28" fill="#FFB833" fill-opacity="0.24" />
+          <text x="-104" y="-14" class="mono-gold">01 // SECTOR_E // META-LAYER</text>
+          <text x="0" y="10" class="title-deus" text-anchor="middle">TRANSCENDENTAL</text>
+          <text x="104" y="25" class="mono-micro" text-anchor="end">SYNC: 99.9%</text>
+        </g>
+      </g>
+
+
+      <g class="popup p-2">
+        <g transform="translate(355, 238)">
+          <polygon points="-106,-36 90,-36 106,-20 106,36 -90,36 -106,20" fill="#0B0906" fill-opacity="0.92" stroke="#F5A623" stroke-width="2" filter="url(#glow-amber)" />
+          <polygon points="-106,-36 90,-36 98,-28 -106,-28" fill="#F5A623" fill-opacity="0.22" />
+          <text x="-92" y="-14" class="mono-gold">02 // SECTOR_W // INVARIANTS</text>
+          <text x="0" y="10" class="title-deus" text-anchor="middle">AXIOMS</text>
+          <text x="92" y="25" class="mono-micro" text-anchor="end">STATE: VERIFIED</text>
+        </g>
+      </g>
+
+
+      <g class="popup p-3">
+        <g transform="translate(345, 226)">
+          <polygon points="-122,-36 106,-36 122,-20 122,36 -106,36 -122,20" fill="#0B0906" fill-opacity="0.92" stroke="#FFB833" stroke-width="2" filter="url(#glow-amber)" />
+          <polygon points="-122,-36 106,-36 114,-28 -122,-28" fill="#FFB833" fill-opacity="0.24" />
+          <text x="-108" y="-14" class="mono-gold">03 // SECTOR_NW // DECONSTRUCT</text>
+          <text x="0" y="10" class="title-deus" text-anchor="middle">FIRST PRINCIPLES</text>
+          <text x="108" y="25" class="mono-micro" text-anchor="end">ROOT: 0x00</text>
+        </g>
+      </g>
+
+
+      <g class="popup p-4">
+        <g transform="translate(608, 232)">
+          <polygon points="-106,-36 90,-36 106,-20 106,36 -90,36 -106,20" fill="#0B0906" fill-opacity="0.92" stroke="#F5A623" stroke-width="2" filter="url(#glow-amber)" />
+          <polygon points="-106,-36 90,-36 98,-28 -106,-28" fill="#F5A623" fill-opacity="0.22" />
+          <text x="-92" y="-14" class="mono-gold">04 // SECTOR_NE // SYNTHESIS</text>
+          <text x="0" y="10" class="title-deus" text-anchor="middle">CREATION</text>
+          <text x="92" y="25" class="mono-micro" text-anchor="end">BUILD: ACTIVE</text>
+        </g>
+      </g>
+
+
+      <g class="popup p-5">
+        <g transform="translate(578, 236)">
+          <polygon points="-106,-36 90,-36 106,-20 106,36 -90,36 -106,20" fill="#0B0906" fill-opacity="0.92" stroke="#FFB833" stroke-width="2" filter="url(#glow-amber)" />
+          <polygon points="-106,-36 90,-36 98,-28 -106,-28" fill="#FFB833" fill-opacity="0.24" />
+          <text x="-92" y="-14" class="mono-gold">05 // CORE_LOOP // RECURSION</text>
+          <text x="0" y="10" class="title-deus" text-anchor="middle">FEEDBACK</text>
+          <text x="92" y="25" class="mono-micro" text-anchor="end">LOOP: NOMINAL</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+
+  <g class="gondola-bank">
+    <g class="gondola-bob">
+
+      <polygon points="88,64 872,64 904,492 56,492" fill="url(#glass-sheen)" pointer-events="none" />
+
+
+      <polygon points="-30,-20 990,-20 872,64 606,64 562,86 398,86 354,64 88,64" fill="#090705" stroke="#3D2C16" stroke-width="1.5" />
+
+      <polygon points="426,-20 534,-20 518,74 442,74" fill="#15100A" stroke="#F5A623" stroke-opacity="0.65" stroke-width="1.2" />
+      <polygon points="448,38 512,38 504,54 456,54" fill="#0B0805" stroke="#523A1C" stroke-width="1" />
+      <rect x="462" y="59" width="36" height="4" fill="#FFB833" filter="url(#glow-soft)" />
+
+
+      <polygon points="-30,-20 88,64 56,492 -30,620" fill="#0A0806" stroke="#3A2916" stroke-width="1.5" />
+      <polygon points="990,-20 872,64 904,492 990,620" fill="#0A0806" stroke="#3A2916" stroke-width="1.5" />
+
+
+      <line x1="82" y1="76" x2="52" y2="482" stroke="#F5A623" stroke-opacity="0.48" stroke-width="1.5" />
+      <line x1="878" y1="76" x2="908" y2="482" stroke="#F5A623" stroke-opacity="0.48" stroke-width="1.5" />
+
+
+      <path d="M 60,376 L 116,412 L 116,512" fill="none" stroke="#2D2113" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 60,376 L 116,412 L 116,512" fill="none" stroke="#F5A623" stroke-opacity="0.52" stroke-width="1.2" />
+      <path d="M 900,376 L 844,412 L 844,512" fill="none" stroke="#2D2113" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M 900,376 L 844,412 L 844,512" fill="none" stroke="#F5A623" stroke-opacity="0.52" stroke-width="1.2" />
+
+
+      <text x="108" y="38" class="mono-gold">SARIF_TRANSIT // GONDOLA_07</text>
+      <text x="852" y="38" class="mono-muted" text-anchor="end">ALT: 420M // SPD: <tspan fill="#FFB833">64 KM/H</tspan>
+      </text>
+
+
+      <g transform="translate(382, 46)">
+        <polygon points="10,-6 0,0 10,6 7,0" class="nav-left" />
+        <polygon points="20,-6 10,0 20,6 17,0" class="nav-left" />
+      </g>
+      <g transform="translate(558, 46)">
+        <polygon points="0,-6 10,0 0,6 3,0" class="nav-right" />
+        <polygon points="10,-6 20,0 10,6 13,0" class="nav-right" />
+      </g>
+
+
+      <polygon points="-30,620 990,620 904,492 732,492 696,516 264,516 228,492 56,492" fill="#0A0806" stroke="#3D2C16" stroke-width="1.5" />
+      <path d="M 228,492 L 264,516 L 696,516 L 732,492" fill="none" stroke="#FFB833" stroke-opacity="0.7" stroke-width="1.5" filter="url(#glow-soft)" />
+
+
+      <text x="90" y="542" class="mono-muted">ROUTE: DYNAMIC_GRID</text>
+      <text x="90" y="558" class="mono-gold">GIMBAL: ACTIVE_BANK</text>
+      <text x="870" y="542" class="mono-muted" text-anchor="end">SECTOR: HENGSHA_NET</text>
+      <text x="870" y="558" class="mono-gold" text-anchor="end">CYCLE: 20.00S</text>
+
+
+      <g transform="translate(215, 536)">
+        <rect x="0" y="0" width="96" height="6" class="hud-seg s-1" />
+        <rect x="108" y="0" width="96" height="6" class="hud-seg s-2" />
+        <rect x="216" y="0" width="96" height="6" class="hud-seg s-3" />
+        <rect x="324" y="0" width="96" height="6" class="hud-seg s-4" />
+        <rect x="432" y="0" width="96" height="6" class="hud-seg s-5" />
+
+        <text x="48" y="22" class="mono-micro" text-anchor="middle">01 TRANSCEND</text>
+        <text x="156" y="22" class="mono-micro" text-anchor="middle">02 AXIOMS</text>
+        <text x="264" y="22" class="mono-micro" text-anchor="middle">03 PRINCIPLES</text>
+        <text x="372" y="22" class="mono-micro" text-anchor="middle">04 CREATION</text>
+        <text x="480" y="22" class="mono-micro" text-anchor="middle">05 FEEDBACK</text>
+      </g>
+    </g>
+  </g>
+
+
+  <rect width="960" height="600" fill="url(#visor-scan)" pointer-events="none" />
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" fill="none">
+  <rect width="840" height="340" rx="10" fill="#F5F3EC"/>
+  <rect x="1" y="1" width="838" height="338" rx="9" stroke="#1C1917" stroke-opacity="0.25" stroke-width="1.2"/>
+
+  <foreignObject x="0" y="0" width="840" height="340">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="dossier">
+      <style>
+        .dossier {
+          position: relative;
+          box-sizing: border-box;
+          width: 840px;
+          height: 340px;
+          padding: 24px 32px;
+          font-family: "Fira Code", ui-monospace, Menlo, monospace;
+          color: #1C1917;
+          overflow: hidden;
+        }
+        .scanner {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: rgba(185, 28, 28, 0.55);
+          box-shadow: 0 0 12px rgba(185, 28, 28, 0.45);
+          animation: scan 5.5s ease-in-out infinite;
+        }
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 2px solid #1C1917;
+          padding-bottom: 10px;
+          margin-bottom: 20px;
+        }
+        .file-id {
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+        }
+        .stamp {
+          border: 2px solid #B91C1C;
+          color: #B91C1C;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: 0.18em;
+          padding: 3px 10px;
+          transform: rotate(-2deg);
+        }
+        .body {
+          font-size: 13px;
+          line-height: 2.05;
+        }
+        .redact {
+          display: inline-block;
+          background: #1C1917;
+          color: #1C1917;
+          padding: 0 8px;
+          border-radius: 2px;
+          animation: flicker 6s infinite;
+        }
+        .r2 { animation-delay: 1.8s; }
+        .r3 { animation-delay: 3.4s; }
+        .notice {
+          margin-top: 26px;
+          border: 1px dashed #B91C1C;
+          background: rgba(185, 28, 28, 0.05);
+          padding: 10px 14px;
+          font-size: 11px;
+          color: #991B1B;
+          letter-spacing: 0.08em;
+          display: flex;
+          justify-content: space-between;
+        }
+        @keyframes scan {
+          0%, 100% { top: 0px; opacity: 0.2; }
+          50% { top: 336px; opacity: 0.9; }
+        }
+        @keyframes flicker {
+          0%, 94%, 100% { background: #1C1917; color: #1C1917; }
+          96% { background: #292524; color: #D4AF37; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .scanner, .redact { animation: none; }
+        }
+      </style>
+
+      <div class="scanner"></div>
+
+      <div class="header">
+        <div class="file-id">DOSSIER // SUBJECT: NULL [REF-0x01]</div>
+        <div class="stamp">REDACTED // LEVEL 5</div>
+      </div>
+
+      <div class="body">
+        <div>
+          <strong>ROLE:</strong> Full-Stack &amp; Embedded <span class="redact">SYSTEMS ARCHITECT</span> / AI Infrastructure</div>
+        <div>
+          <strong>VECTOR:</strong>
+          <span class="redact r2">CERT INJECTION &amp; PROXY FLOW</span> // Firmware Reverse Engineering</div>
+        <div>
+          <strong>AXIOM:</strong> Intelligence emerges from <span class="redact r3">COHERENCE UNDER CONSTRAINT</span>.
+        </div>
+        <div>
+          <strong>STATUS:</strong> Operating outside standard GitHub Markdown parameters.</div>
+      </div>
+
+      <div class="notice">
+        <span>[ OPTICAL FILTER DETECTED — LIGHT CHANNEL ]</span>
+        <strong>SWITCH GITHUB TO DARK THEME TO DECRYPT HUD</strong>
+      </div>
+    </div>
+  </foreignObject>
+</svg>
