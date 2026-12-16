@@ -31,7 +31,7 @@ jobs:
           with open("README.md", "r", encoding="utf-8") as f:
               content = f.read()
 
-          pattern = re.compile(r"(<!-- SIGNAL:START -->\n\|.*?\n\|.*?\n)(.*?)(<!-- SIGNAL:END -->)", re.S)
+          pattern = re.compile(r"(<!-- SIGNAL:START -->\n+\|.*?\n\|.*?\n)(.*?)(<!-- SIGNAL:END -->)", re.S)
           match = pattern.search(content)
           if not match:
               raise SystemExit("Signal anchors not found")
